@@ -119,10 +119,13 @@ class Calendario:
         comarca: str | None = None,
         conferido: bool = True,
         cobertura_ate: date | None = None,
+        conferido_ate: date | None = None,
     ) -> None:
         self.comarca = comarca
         self.conferido = conferido
         self.cobertura_ate = cobertura_ate
+        self.conferido_ate = conferido_ate
+        """Último dia do período já conferido; None usa só a bandeira `conferido`."""
         """Último dia coberto pelas tabelas do tribunal; None quando não se aplica."""
         self.eventos = tuple(e for e in eventos if e.comarca is None or e.comarca == comarca)
         por_dia: dict[date, list[Evento]] = {}

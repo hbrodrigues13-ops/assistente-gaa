@@ -55,8 +55,6 @@ def calcular_prazo(disponibilizacao: date, dias: int, calendario: Calendario) ->
         raise ValueError(f"prazo deve ter ao menos 1 dia útil; recebido {dias}")
 
     avisos: list[str] = []
-    if not calendario.conferido:
-        avisos.append("Calendário pendente de conferência por Henrique: confirmar as datas.")
 
     publicacao = calendario.proximo_dia_expediente(disponibilizacao)
     if em_recesso_art220(publicacao):
@@ -77,6 +75,12 @@ def calcular_prazo(disponibilizacao: date, dias: int, calendario: Calendario) ->
             seguranca = dia
 
     vencimento = _prorrogar(dia, calendario, "Vencimento", avisos)
+    if calendario.conferido_ate is None:
+        pendente = not calendario.conferido
+    else:
+        pendente = vencimento > calendario.conferido_ate
+    if pendente:
+        avisos.insert(0, "Calendário pendente de conferência por Henrique: confirmar as datas.")
     if calendario.cobertura_ate is not None and vencimento > calendario.cobertura_ate:
         avisos.append(
             f"O prazo passa de {calendario.cobertura_ate:%d/%m/%Y}, último dia com tabela de "

@@ -1,0 +1,172 @@
+# Calendário forense do TJSP para 2027.
+#
+# Os feriados nacionais, a terça-feira de Carnaval e a Sexta-feira Santa
+# vêm do código (Lei 1.408/1951, art. 5º) e não se repetem aqui.
+#
+# conferido = false até Henrique confirmar. Montada a partir da relação
+# oficial do TJSP em 30/11/2026; o texto integral do Prov. CSM 2.850/2026
+# ainda não foi lido. Fora da tabela, por falta de fonte conferida: recesso
+# de 20 a 31/12/2027 (os prazos já ficam suspensos pelo CPC, art. 220) e o
+# horário da Quarta-feira de Cinzas. Omitir esses dias só antecipa datas.
+
+conferido = false
+
+[[eventos]]
+inicio = 2027-01-01
+fim = 2027-01-06
+tipo = "suspensao_expediente"
+descricao = "Recesso Forense - Art. 116, §2º do RITJSP"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-02-08
+tipo = "feriado"
+descricao = "CARNAVAL"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-03-25
+tipo = "feriado"
+descricao = "ENDOENÇAS"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-05-27
+tipo = "feriado"
+descricao = "CORPUS-CHRISTI"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-05-28
+tipo = "suspensao_expediente"
+descricao = "SUSPENSÃO DO EXPEDIENTE"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-07-09
+tipo = "feriado"
+descricao = "DATA MAGNA DO ESTADO DE SÃO PAULO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-09-06
+tipo = "suspensao_expediente"
+descricao = "SUSPENSÃO DO EXPEDIENTE"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-10-11
+tipo = "suspensao_expediente"
+descricao = "SUSPENSÃO DO EXPEDIENTE"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-10-28
+tipo = "feriado"
+descricao = "DIA DO SERVIDOR PÚBLICO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-11-01
+tipo = "suspensao_expediente"
+descricao = "SUSPENSÃO DO EXPEDIENTE"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+[[eventos]]
+inicio = 2027-12-08
+tipo = "feriado"
+descricao = "DIA DA JUSTIÇA"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+
+# Feriados municipais por comarca, conforme a relação oficial do TJSP.
+
+[[eventos]]
+inicio = 2027-12-02
+tipo = "feriado"
+descricao = "DIA DA CIDADE"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "aracatuba"
+
+[[eventos]]
+inicio = 2027-06-24
+tipo = "feriado"
+descricao = "SÃO JOÃO BATISTA"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "barueri"
+
+[[eventos]]
+inicio = 2027-08-12
+tipo = "feriado"
+descricao = "DIA DO EVANGÉLICO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "campinas"
+
+[[eventos]]
+inicio = 2027-12-08
+tipo = "feriado"
+descricao = "NSA SRA DA CONCEIÇÃO - PADROEIRA"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "campinas"
+
+[[eventos]]
+inicio = 2027-04-04
+tipo = "feriado"
+descricao = "ANIVERSÁRIO DA CIDADE"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "marilia"
+
+[[eventos]]
+inicio = 2027-07-11
+tipo = "feriado"
+descricao = "SÃO BENTO - PADROEIRO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "marilia"
+
+[[eventos]]
+inicio = 2027-02-19
+tipo = "feriado"
+descricao = "EMANCIPAÇÃO POLÍTICO-ADMINISTRATIVA"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "osasco"
+
+[[eventos]]
+inicio = 2027-06-13
+tipo = "feriado"
+descricao = "PADROEIRO(A) - SANTO ANTÔNIO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "osasco"
+
+[[eventos]]
+inicio = 2027-01-20
+tipo = "feriado"
+descricao = "SÃO SEBASTIÃO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "ribeirao_preto"
+
+[[eventos]]
+inicio = 2027-06-19
+tipo = "feriado"
+descricao = "SANTA JULIANA DE FALCONIERI"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "ribeirao_preto"
+
+[[eventos]]
+inicio = 2027-07-26
+tipo = "feriado"
+descricao = "SANTANA"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "santana_de_parnaiba"
+
+[[eventos]]
+inicio = 2027-11-14
+tipo = "feriado"
+descricao = "SÃO JOSAFÁ"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "santana_de_parnaiba"
+
+[[eventos]]
+inicio = 2027-01-25
+tipo = "feriado"
+descricao = "FUNDAÇÃO DA CIDADE DE SÃO PAULO"
+fonte = "Relação oficial de feriados do TJSP (consulta de 30/11/2026), com remissão ao Prov. CSM 2.850/2026"
+comarca = "sao_paulo"
