@@ -65,10 +65,10 @@ def test_prazo_real_dezembro_2026_marilia() -> None:
 
 
 def test_prazo_que_passa_do_ano_sem_tabela_gera_aviso() -> None:
-    cal = carregar_calendario(2026, "0344")
-    assert cal.cobertura_ate == date(2026, 12, 31)
-    prazo = calcular_prazo(date(2026, 12, 15), 15, cal)
-    assert prazo.vencimento.year == 2027
+    cal = carregar_calendario(2027, "0344")
+    assert cal.cobertura_ate == date(2027, 12, 31)
+    prazo = calcular_prazo(date(2027, 12, 15), 15, cal)
+    assert prazo.vencimento.year == 2028
     assert any("ano seguinte" in a for a in prazo.avisos)
 
 
@@ -256,5 +256,29 @@ def test_prazo_barueri_atravessa_sao_joao() -> None:
 @pytest.mark.parametrize("foro", ["0344", "0100", "0068", "0114", "0405", "0506", "0032", "0529"])
 def test_calendario_2026_conferido_nas_comarcas_da_carteira(foro: str) -> None:
     cal = carregar_calendario(2026, foro)
-    assert cal.conferido
+    assert cal.conferido_ate == date(2026, 12, 31)
     assert calcular_prazo(date(2026, 11, 3), 5, cal).avisos == ()
+
+
+def test_tabela_2027_carregada_e_pendente_de_conferencia() -> None:
+    cal = carregar_calendario(2027, "0344")
+    assert not cal.conferido
+    assert not cal.tem_expediente(date(2027, 2, 8))  # Carnaval (segunda)
+    assert not cal.tem_expediente(date(2027, 2, 9))  # Carnaval (terça), lei federal
+    assert not cal.tem_expediente(date(2027, 5, 28))  # suspensão após Corpus Christi
+    assert not cal.tem_expediente(date(2027, 10, 28))  # Dia do Servidor Público
+    assert cal.tem_expediente(date(2027, 6, 24))  # São João só em Barueri
+    assert not carregar_calendario(2027, "0068").tem_expediente(date(2027, 6, 24))
+
+
+def test_prazo_de_2026_que_entra_em_2027_usa_a_tabela_nova_e_avisa() -> None:
+    cal = carregar_calendario(2026, "0344")
+    assert cal.cobertura_ate == date(2027, 12, 31)
+    assert cal.conferido_ate == date(2026, 12, 31)
+    # disponibilizado ter 15/12/2026; início qui 17/12; conta 17 e 18/12, para no
+    # recesso (CPC, art. 220), retoma em 21/01/2027 e pula o Carnaval de 08 e 09/02
+    prazo = calcular_prazo(date(2026, 12, 15), 15, cal)
+    assert prazo.inicio == date(2026, 12, 17)
+    assert prazo.vencimento == date(2027, 2, 10)
+    assert any("pendente de conferência" in a for a in prazo.avisos)
+    assert not any("ano seguinte" in a for a in prazo.avisos)

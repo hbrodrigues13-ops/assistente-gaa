@@ -89,15 +89,19 @@ def carregar_calendario(ano: int, foro: str, tribunal: str = "tjsp") -> Calendar
         eventos.extend(dias_sem_expediente_lei_federal(atual))
         for registro in dados.get("eventos", []):
             eventos.extend(_expandir(registro))
-    conferido = (
-        comarca is not None
-        and _feriados_municipais_conferidos(comarca, tribunal)
-        and all(bool(d.get("conferido")) for _, d in tabelas)
-    )
+    comarca_ok = comarca is not None and _feriados_municipais_conferidos(comarca, tribunal)
+    conferido_ate = date(ano - 1, 12, 31)  # nada conferido, salvo prova em contrário
+    if comarca_ok:
+        for atual, dados in tabelas:
+            if not dados.get("conferido"):
+                break
+            conferido_ate = date(atual, 12, 31)
     ultimo_ano = tabelas[-1][0]
+    cobertura_ate = date(ultimo_ano, 12, 31)
     return Calendario(
         eventos,
         comarca=comarca,
-        conferido=conferido,
-        cobertura_ate=date(ultimo_ano, 12, 31),
+        conferido=conferido_ate == cobertura_ate,
+        cobertura_ate=cobertura_ate,
+        conferido_ate=conferido_ate,
     )

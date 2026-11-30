@@ -136,3 +136,10 @@ def test_calendario_pendente_de_conferencia_gera_aviso() -> None:
 def test_dentro_da_cobertura_nao_avisa() -> None:
     cal = Calendario([], cobertura_ate=date(2026, 12, 31))
     assert calcular_prazo(date(2026, 3, 2), 15, cal).avisos == ()
+
+
+def test_conferido_ate_so_avisa_prazo_que_passa_do_periodo_conferido() -> None:
+    cal = Calendario([], conferido=False, conferido_ate=date(2026, 12, 31))
+    assert calcular_prazo(date(2026, 11, 3), 5, cal).avisos == ()
+    prazo = calcular_prazo(date(2026, 12, 15), 15, cal)
+    assert any("pendente de conferência" in a for a in prazo.avisos)
